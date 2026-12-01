@@ -1,6 +1,6 @@
 # Zaidan Dhiyaurrahman Portfolio Website
 
-[zaidandya.vercel.app](https://zaidandya.vercel.app)
+[zaidandya.com](https://zaidandya.com)
 
 Personal Portfolio Website.
 

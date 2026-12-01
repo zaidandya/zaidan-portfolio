@@ -24,6 +24,7 @@ export interface SkillGroup {
 
 export const SITE_PROFILE = {
   name: 'Zaidan Dhiyaurrahman',
+  url: 'https://zaidandya.com',
   tagline:
     "I'm a 3rd semester Information System & Technology student at Institut Teknologi Bandung. I'm interested in software engineering.",
   location: 'Bandung, Indonesia',

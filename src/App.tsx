@@ -8,7 +8,7 @@ import { AsciiBackground } from './components/AsciiBackground';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { PageViews } from './components/PageViews';
-import { RouteKey } from './data/siteData';
+import { RouteKey, SITE_PROFILE } from './data/siteData';
 
 function getInitialPlaybackPreference(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -52,6 +52,22 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  useEffect(() => {
+    const path =
+      route === 'home'
+        ? ''
+        : route === 'blog' && postSlug
+          ? `/blog/${postSlug}`
+          : `/${route}`;
+    const currentUrl = `${SITE_PROFILE.url}${path}`;
+
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = currentUrl;
+
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = currentUrl;
+  }, [route, postSlug]);
 
   const handleNavigate = useCallback(
     (nextRoute: RouteKey, nextSlug: string | null = null) => {
